@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigm Plumbing Partners | Excellence in Plumbing Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Premium Variables */
+        :root {
+            --primary: #0056b3; /* Professional Blue */
+            --primary-dark: #003d82;
+            --secondary: #ff8c00; /* Orange Accent */
+            --dark: #1a1a1a;
+            --gray: #666;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: var(--dark); background: var(--white); }
+        h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+        
+        /* Header */
+        header { background: rgba(255,255,255,0.98); position: fixed; width: 100%; top: 0; z-index: 1000; 
+                box-shadow: 0 2px 20px rgba(0,0,0,0.05); backdrop-filter: blur(10px); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+                    border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .logo-icon i { color: white; font-size: 22px; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text .brand { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+        .logo-text .tagline { font-size: 0.9rem; color: var(--secondary); font-weight: 500; margin-top: 2px; }
+        .nav { display: flex; gap: 35px; align-items: center; }
+        .nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; 
+                position: relative; transition: var(--transition); }
+        .nav a:hover { color: var(--primary); }
+        .nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; 
+                       background: var(--primary); transition: var(--transition); }
+        .nav a:hover::after { width: 100%; }
+        .nav .cta-btn { background: linear-gradient(135deg, var(--secondary), #ff9e40); color: white; 
+                       padding: 12px 30px; border-radius: 8px; font-weight: 700; box-shadow: 0 6px 20px rgba(255,140,0,0.3); }
+        .nav .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,140,0,0.4); }
+        .menu-btn { display: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+        
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+                background-size: cover; background-position: center; color: white; 
+                padding: 180px 0 120px; text-align: center; }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
+        .hero-subtitle { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; font-weight: 300; }
+        .rating-display { display: inline-flex; align-items: center; background: rgba(255,255,255,0.15); 
+                         padding: 10px 25px; border-radius: 50px; margin-bottom: 30px; backdrop-filter: blur(10px); }
+        .stars { color: #FFD700; margin-right: 10px; }
+        .rating-text { font-weight: 700; font-size: 1.1rem; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin: 50px 0; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat .number { font-size: 2.5rem; font-weight: 800; color: var(--secondary); display: block; 
+                       margin-bottom: 5px; }
+        .stat .label { font-size: 0.9rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; margin-top: 40px; }
+        
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; 
+              padding: 16px 35px; border-radius: 8px; font-weight: 700; text-decoration: none; 
+              transition: var(--transition); font-size: 1rem; border: none; cursor: pointer; }
+        .btn-primary { background: linear-gradient(135deg, var(--secondary), #ff9e40); color: white; 
+                      box-shadow: 0 8px 25px rgba(255,140,0,0.3); }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(255,140,0,0.4); }
+        .btn-secondary { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); 
+                        backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-5px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+        .btn-lg { padding: 20px 40px; font-size: 1.1rem; }
+        
+        /* Services */
+        .services { background: var(--light); }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; color: var(--primary); margin-bottom: 15px; }
+        .section-title p { color: var(--gray); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: white; border-radius: var(--radius); overflow: hidden; 
+                       box-shadow: var(--shadow); transition: var(--transition); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .service-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .service-image.project { background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-image.job { background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-image.commercial { background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-image.residential { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+        .service-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                          background: linear-gradient(to top, rgba(0,86,179,0.7), transparent); }
+        .service-icon { position: absolute; bottom: -25px; right: 25px; width: 60px; height: 60px; 
+                       background: white; border-radius: 10px; display: flex; align-items: center; 
+                       justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .service-icon i { font-size: 1.8rem; color: var(--primary); }
+        .service-content { padding: 40px 30px 30px; }
+        .service-content h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--primary); }
+        .service-content p { color: var(--gray); margin-bottom: 20px; }
+        
+        /* Team */
+        .team { position: relative; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .team-member { text-align: center; }
+        .team-photo { width: 180px; height: 180px; border-radius: 50%; margin: 0 auto 25px; 
+                     overflow: hidden; border: 5px solid white; box-shadow: var(--shadow); }
+        .team-photo.jose { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+                           display: flex; align-items: center; justify-content: center; }
+        .team-photo.jose i { font-size: 4rem; color: white; }
+        .team-photo.team { background: linear-gradient(135deg, var(--secondary), #ff9e40); 
+                          display: flex; align-items: center; justify-content: center; }
+        .team-photo.team i { font-size: 4rem; color: white; }
+        .team-photo.partner { background: linear-gradient(135deg, #666, #888); 
+                          display: flex; align-items: center; justify-content: center; }
+        .team-photo.partner i { font-size: 4rem; color: white; }
+        .team-member h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--primary); }
+        .team-role { color: var(--secondary); font-weight: 600; margin-bottom: 15px; font-size: 1rem; }
+        .team-member p { color: var(--gray); max-width: 300px; margin: 0 auto; }
+        
+        /* Reviews */
+        .reviews { background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%); }
+        .reviews-slider { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .review-card { background: white; border-radius: var(--radius); padding: 35px; 
+                      box-shadow: var(--shadow); position: relative; }
+        .review-card::before { content: "❝"; position: absolute; top: 20px; left: 25px; 
+                              font-size: 3rem; color: rgba(0,86,179,0.1); }
+        .review-header { display: flex; justify-content: space-between; align-items: flex-start; 
+                        margin-bottom: 25px; }
+        .reviewer { display: flex; align-items: center; gap: 15px; }
+        .reviewer-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); 
+                          color: white; display: flex; align-items: center; justify-content: center; 
+                          font-weight: bold; font-size: 1.1rem; }
+        .reviewer-info h4 { font-size: 1.1rem; margin-bottom: 5px; color: var(--primary); }
+        .review-stars { color: #FFD700; font-size: 0.9rem; }
+        .review-text { font-style: italic; margin-bottom: 20px; line-height: 1.8; color: #444; }
+        .review-meta { display: flex; justify-content: space-between; align-items: center; 
+                      padding-top: 20px; border-top: 1px solid #eee; }
+        .review-date { color: var(--gray); font-size: 0.9rem; }
+        .review-service { font-size: 0.85rem; color: var(--secondary); font-weight: 600; }
+        
+        /* CTA */
+        .cta { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; 
+               text-align: center; }
+        .cta h2 { font-size: 2.8rem; margin-bottom: 20px; }
+        .cta p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        /* Footer */
+        footer { background: #0f172a; color: white; padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+                      gap: 50px; margin-bottom: 60px; }
+        .footer-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .footer-logo .logo-icon { width: 50px; height: 50px; }
+        .footer-logo-text { font-size: 1.4rem; font-weight: 800; color: white; }
+        .footer-description { color: #94a3b8; margin-bottom: 25px; line-height: 1.8; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { width: 45px; height: 45px; background: rgba(255,255,255,0.05); 
+                         border-radius: 10px; display: flex; align-items: center; 
+                         justify-content: center; color: white; text-decoration: none; 
+                         transition: var(--transition); }
+        .social-links a:hover { background: var(--primary); transform: translateY(-5px); }
+        .footer-col h3 { font-size: 1.3rem; margin-bottom: 25px; color: white; position: relative; 
+                        padding-bottom: 10px; }
+        .footer-col h3::after { content: ''; position: absolute; bottom: 0; left: 0; 
+                               width: 40px; height: 3px; background: var(--secondary); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: white; padding-left: 5px; }
+        .contact-info { list-style: none; }
+        .contact-info li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .contact-info i { color: var(--secondary); margin-top: 5px; }
+        .contact-info span { color: #94a3b8; line-height: 1.6; }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); 
+                    color: #64748b; font-size: 0.9rem; }
+        
+        /* Floating Button */
+        .floating-contact { position: fixed; bottom: 40px; right: 40px; z-index: 999; }
+        .contact-btn { width: 70px; height: 70px; background: linear-gradient(135deg, var(--secondary), #ff9e40); 
+                      color: white; border-radius: 50%; display: flex; align-items: center; 
+                      justify-content: center; font-size: 1.8rem; text-decoration: none; 
+                      box-shadow: 0 10px 30px rgba(255,140,0,0.4); transition: var(--transition); }
+        .contact-btn:hover { transform: scale(1.1); box-shadow: 0 15px 40px rgba(255,140,0,0.6); }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            section { padding: 80px 0; }
+            .hero { padding: 150px 0 80px; }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .nav { position: fixed; top: 90px; left: -100%; width: 100%; background: white; 
+                  flex-direction: column; padding: 30px; gap: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+                  transition: var(--transition); z-index: 999; }
+            .nav.active { left: 0; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .hero-stats { gap: 25px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+            .section-title h2 { font-size: 2.2rem; }
+            .services-grid, .reviews-slider, .team-grid, .footer-grid { grid-template-columns: 1fr; }
+            .floating-contact { bottom: 25px; right: 25px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 130px 0 60px; }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="brand">PARADIGM</span>
+                        <span class="tagline">PLUMBING PARTNERS</span>
+                    </div>
+                </a>
+                
+                <div class="nav" id="navMenu">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#team">Our Team</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#contact" class="cta-btn">
+                        <i class="fas fa-phone-alt"></i> Schedule Service
+                    </a>
+                </div>
+                
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="rating-display">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="rating-text">5.0 PERFECT RATING (5+ Reviews)</span>
+                </div>
+                
+                <h1>Excellence in Plumbing Partnerships</h1>
+                <p class="hero-subtitle">Professional plumbing solutions built on trust, reliability, and exceptional service. Your trusted partner for all plumbing needs.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number">5.0</span>
+                        <span class="label">Perfect Rating</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">5+</span>
+                        <span class="label">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">100%</span>
+                        <span class="label">Satisfaction</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <i class="fas fa-handshake"></i> Partner With Us
+                    </a>
+                    <a href="#services" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-wrench"></i> Our Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Professional Services</h2>
+                <p>Comprehensive plumbing solutions for residential, commercial, and construction projects</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image project">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Construction Projects</h3>
+                        <p>Complete plumbing solutions for construction projects of all sizes. Trusted by contractors and builders for quality workmanship.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image job">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Professional Jobs</h3>
+                        <p>Expert plumbing services for residential and commercial properties. From small repairs to major installations.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image commercial">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Commercial Plumbing</h3>
+                        <p>Specialized plumbing services for commercial properties, businesses, and industrial facilities.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image residential">
+                        <div class="service-overlay"></div>
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Residential Services</h3>
+                        <p>Reliable plumbing solutions for homes, including repairs, installations, and maintenance services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Leadership</h2>
+                <p>Our experienced team brings professionalism and expertise to every project</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo jose">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Jose Salazar</h3>
+                    <p class="team-role">Lead Plumber & Partner</p>
+                    <p>With extensive knowledge and years of experience, Jose leads our team with professionalism and dedication to solving any plumbing challenge.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-photo team">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Our Team</h3>
+                    <p class="team-role">Professional Crew</p>
+                    <p>Our skilled technicians work efficiently and professionally on every job, ensuring quality results and customer satisfaction.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-photo partner">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Partnership Focus</h3>
+                    <p class="team-role">Building Relationships</p>
+                    <p>We believe in building lasting partnerships with our clients, based on trust, reliability, and exceptional service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Partners Say</h2>
+                <p>Trusted by contractors, homeowners, and businesses with a perfect 5.0 rating</p>
+            </div>
+            
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">RC</div>
+                            <div class="reviewer-info">
+                                <h4>RE & RE Construction LLC</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paradigm Plumbing Partners is our most trusted and reliable contact for all of our plumbing projects and needs. Jose Salazar and his team have always been professional and efficient in every job with extensive knowledge to solve any plumbing challenge."</p>
+                    <div class="review-meta">
+                        <span class="review-date">1 year ago</span>
+                        <span class="review-service">Construction Partner</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">BH</div>
+                            <div class="reviewer-info">
+                                <h4>Blas Hernandez</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paradigm Plumbing Partners worked in a professionally and timely manner at our house. The service Jose Salazar provided was beyond my expectations. Highly recommend them."</p>
+                    <div class="review-meta">
+                        <span class="review-date">3 years ago</span>
+                        <span class="review-service">Residential Service</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">IM</div>
+                            <div class="reviewer-info">
+                                <h4>Ivan Martinez</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paradigm Plumbing Partners connected my water service line the same day I called them for help. I was in a bind alone and they came to the rescue. Reliable, trustworthy, and professional. Thank you Paradigm, I will definitely call you for my next plumbing project."</p>
+                    <div class="review-meta">
+                        <span class="review-date">3 years ago</span>
+                        <span class="review-service">Emergency Service</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">JS</div>
+                            <div class="reviewer-info">
+                                <h4>Jared Salazar</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"This company is awesome! Jose came out and took care of a couple of jobs for us at the house, he did a wonderful job checked everything thoroughly. We always call Paradigm Plumbing Partners whenever we have an issue and it's always taken care of promptly."</p>
+                    <div class="review-meta">
+                        <span class="review-date">3 years ago</span>
+                        <span class="review-service">Home Services</span>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">SD</div>
+                            <div class="reviewer-info">
+                                <h4>Stephanie DeSantiago</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Professional and proficient, 10/10 recommend!"</p>
+                    <div class="review-meta">
+                        <span class="review-date">1 year ago</span>
+                        <span class="review-service">Excellent Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Ready to Partner With Excellence?</h2>
+                <p style="color: rgba(255,255,255,0.9);">Schedule your service today and experience the Paradigm difference. Professional, reliable, and perfect-rated service guaranteed.</p>
+                
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+                    <a href="#contact-form" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-alt"></i> Schedule Service
+                    </a>
+                    <a href="tel:0000000000" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-phone-alt"></i> Emergency Service
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="footer-logo-text">PARADIGM PARTNERS</div>
+                    </div>
+                    <p class="footer-description">
+                        Excellence in plumbing services since 2018. Building lasting partnerships through professional, reliable, and perfect-rated service.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Construction Projects</a></li>
+                        <li><a href="#">Professional Jobs</a></li>
+                        <li><a href="#">Commercial Plumbing</a></li>
+                        <li><a href="#">Residential Services</a></li>
+                        <li><a href="#">Emergency Repairs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Serving Austin & Surrounding Areas</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>Professional Service Line</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@paradigmplumbing.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Available for Projects<br>Mon-Fri: 7AM-7PM | Sat: 8AM-4PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Paradigm Plumbing Partners. All Rights Reserved. | Licensed & Insured</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Button -->
+    <div class="floating-contact">
+        <a href="#contact" class="contact-btn">
+            <i class="fas fa-headset"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    document.getElementById('navMenu').classList.remove('active');
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+        
+        // Review Card Animation
+        const reviewCards = document.querySelectorAll('.review-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        reviewCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+        
+        // Service Card Hover Effect
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
